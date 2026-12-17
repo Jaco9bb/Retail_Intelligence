@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Retail Intelligence</title><link rel="stylesheet" href="/style.css"></head>
+<body><header><div class="brand"><span class="brandmark">R</span>Retail Intelligence</div><span class="local">Local portfolio project</span></header>
+<main><div class="heading"><div><h1>Incident overview</h1><p class="muted">Track merchandise value, recovery and estimated losses.</p></div><button id="demo" class="secondary">Load fictional demo cases</button></div>
+<div class="notice">Demo tool for fictional merchandise incidents only. Do not enter real customer, employee, or company case information.</div>
+<section class="metrics" aria-label="Case metrics">
+<div class="metric"><small>Cases recorded</small><div class="value" id="count">—</div></div>
+<div class="metric"><small>Merchandise value</small><div class="value" id="value">—</div></div>
+<div class="metric"><small>Estimated unrecovered loss</small><div class="value" id="loss">—</div></div>
+<div class="metric"><small>Case recovery rate</small><div class="value" id="rate">—</div><small id="recovered"></small></div></section>
+<div class="two"><section class="panel"><div class="panel-head"><div><h2>Cases by incident date</h2><p class="subtle">Select a date to see the exact incident times.</p></div></div><div id="bars" class="empty">No cases yet.</div></section>
+<section class="panel"><div class="panel-head"><h2>Record an incident</h2></div><form id="case-form"><div class="fields">
+<label>Case ID<input name="case_id" placeholder="CASE-001" required maxlength="60"></label>
+<label>Incident date &amp; time<input name="happened_at" type="datetime-local" required></label>
+<label class="full">Merchandise<input name="merchandise" placeholder="e.g. headphones" required maxlength="120"></label>
+<label>Quantity<input type="number" name="quantity" value="1" required min="1" max="10000" step="1"></label>
+<label>Unit price ($)<input type="number" name="price" placeholder="0.00" required min="0" max="100000" step=".01"></label>
+<label class="full">Recovery status<select name="recovered"><option value="false">Not recovered</option><option value="true">Recovered</option></select></label></div><div class="actions"><button type="submit">Save case</button></div><div id="form-message" class="error" aria-live="polite"></div></form></section></div>
+<section class="panel"><div class="panel-head"><div><h2>Case history</h2><p class="subtle" id="history-info">All incidents</p></div></div><div class="filters"><label>Date<input id="day" type="date"></label><label>Recovery status<select id="status"><option value="all">All cases</option><option value="recovered">Recovered</option><option value="loss">Not recovered</option></select></label><button class="secondary" id="reset">Clear filters</button></div><div class="table-wrap"><table><thead><tr><th>Case</th><th>Date &amp; time</th><th>Merchandise</th><th>Qty</th><th>Total value</th><th>Status</th><th>Loss</th></tr></thead><tbody id="cases"></tbody></table><div class="empty" id="empty">No incidents recorded.</div></div><div id="load-message" class="error" aria-live="polite"></div></section>
+<div class="foot">Values are calculated from case quantity and unit price. The demo uses full recovery or no recovery.</div></main><script src="/app.js"></script></body></html>
